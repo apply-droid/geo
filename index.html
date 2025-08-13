@@ -1,0 +1,74 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Univer GEO Visibility (Demo)</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <h1>Univer GEO Visibility Dashboard</h1>
+    <p>Own your presence in AI-generated answers</p>
+  </header>
+
+  <main id="authView" class="card" style="max-width:720px;margin:20px auto; display:none;">
+    <h2>Login</h2>
+    <p>Use either email + magic link (demo shows the link) or password.</p>
+    <div class="grid">
+      <div>
+        <h3>Email + Magic Link</h3>
+        <input id="email" placeholder="name@university.edu">
+        <button id="magicBtn">Send Magic Link</button>
+        <div id="magicResult" class="muted"></div>
+        <input id="magicToken" placeholder="Paste magic token from email/link">
+        <button id="magicLoginBtn">Login with Token</button>
+      </div>
+      <div>
+        <h3>Password Login</h3>
+        <input id="emailPwd" placeholder="name@university.edu">
+        <input id="password" type="password" placeholder="Password">
+        <button id="pwdLoginBtn">Login</button>
+        <div id="pwdResult" class="muted"></div>
+      </div>
+    </div>
+  </main>
+
+  <main id="appView" style="display:none;">
+    <section class="card">
+      <div class="row">
+        <h2>Scan URLs</h2>
+        <button id="logoutBtn" class="link">Logout</button>
+      </div>
+      <p>Enter 1–10 URLs (program, admissions, scholarships):</p>
+      <textarea id="urls" rows="6" placeholder="https://example.edu/programs/engineering
+https://example.edu/admissions/undergraduate"></textarea>
+      <button id="scanBtn">Run Scan</button>
+      <div id="scanResult"></div>
+    </section>
+
+    <section class="card">
+      <h2>AI Citation Check (Mock)</h2>
+      <p>Student-like queries to test:</p>
+      <input id="queries" placeholder='best engineering program in dubai; scholarships uae international students'>
+      <input id="competitors" placeholder="competitor1.edu; competitor2.edu">
+      <button id="citBtn">Check Mentions</button>
+      <div id="citResult"></div>
+    </section>
+
+    <section class="card">
+      <h2>Content Rewriter (OpenAI with guardrails)</h2>
+      <textarea id="rewriteText" rows="6" placeholder="Paste a paragraph to tighten and clarify..."></textarea>
+      <input id="guidelines" placeholder="e.g., Add fees, deadlines, accreditation (no rankings)">
+      <button id="rewriteBtn">Rewrite</button>
+      <pre id="rewriteOut"></pre>
+      <div class="muted">Guardrails: no invented facts, no rankings/accreditation unless present in input, keep claims verifiable.</div>
+    </section>
+  </main>
+
+  <footer>&copy; 2025 Univer — GEO Visibility Demo</footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
